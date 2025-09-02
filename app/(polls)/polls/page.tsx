@@ -3,10 +3,10 @@ import { Button } from "@/components/ui/button";
 import { PollCard } from "@/components/polls/PollCard";
 
 export default function PollsListPage() {
-  const samplePolls = [
-    { id: "1", title: "Favorite frontend framework?", description: "React, Vue, Svelte, or Angular?" },
-    { id: "2", title: "Tabs or spaces?", description: "Choose wisely." },
-  ];
+  // This will be run on the server by default in app router
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  const { store } = require("@/lib/store");
+  const samplePolls = store.list();
 
   return (
     <div className="mx-auto w-full max-w-3xl p-4 space-y-4">
@@ -17,9 +17,7 @@ export default function PollsListPage() {
         </Button>
       </div>
       <div className="grid gap-4">
-        {samplePolls.map((poll) => (
-          <PollCard key={poll.id} poll={poll} />
-        ))}
+        {samplePolls.map((poll: any) => <PollCard key={poll.id} poll={poll} />)}
       </div>
     </div>
   );

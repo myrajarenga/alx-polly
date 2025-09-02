@@ -1,36 +1,89 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Simple Python REST API
 
-## Getting Started
+A simple Flask-based REST API with two main endpoints for managing items.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **GET /api/items** - Retrieve all items
+- **POST /api/items** - Create a new item
+- **GET /api/health** - Health check endpoint
+
+## Setup
+
+1. **Install Python dependencies:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+2. **Run the API:**
+   ```bash
+   python app.py
+   ```
+
+3. **Access the API:**
+   - API will be available at: `http://localhost:5000`
+   - Health check: `http://localhost:5000/api/health`
+   - Get items: `http://localhost:5000/api/items`
+
+## API Endpoints
+
+### GET /api/items
+Retrieve all items.
+
+**Response:**
+```json
+{
+  "success": true,
+  "data": [
+    {"id": 1, "name": "Item 1", "description": "First item"},
+    {"id": 2, "name": "Item 2", "description": "Second item"}
+  ],
+  "count": 2
+}
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### POST /api/items
+Create a new item.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+**Request Body:**
+```json
+{
+  "name": "New Item",
+  "description": "Optional description"
+}
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**Response:**
+```json
+{
+  "success": true,
+  "data": {"id": 3, "name": "New Item", "description": "Optional description"},
+  "message": "Item created successfully"
+}
+```
 
-## Learn More
+### GET /api/health
+Health check endpoint.
 
-To learn more about Next.js, take a look at the following resources:
+**Response:**
+```json
+{
+  "status": "healthy",
+  "message": "API is running"
+}
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Testing with curl
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+# Get all items
+curl http://localhost:5000/api/items
 
-## Deploy on Vercel
+# Create a new item
+curl -X POST http://localhost:5000/api/items \
+  -H "Content-Type: application/json" \
+  -d '{"name": "Test Item", "description": "Test description"}'
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# Health check
+curl http://localhost:5000/api/health
+```

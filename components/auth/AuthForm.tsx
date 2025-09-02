@@ -13,16 +13,28 @@ export function AuthForm({ mode }: AuthFormProps) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
+  const [error, setError] = useState<string | null>(null);
 
-  const onSubmit = (e: React.FormEvent) => {
+  const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Placeholder submit handler
-    // eslint-disable-next-line no-console
-    console.log({ mode, email, password, name });
+    setError(null);
+    const endpoint = mode === "register" ? "/api/auth/register" : "/api/auth/login";
+    const res = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password, name }),
+    });
+    if (!res.ok) {
+      const j = await res.json().catch(() => ({}));
+      setError(j.error || "Something went wrong");
+      return;
+    }
+    window.location.href = "/polls";
   };
 
   return (
     <form onSubmit={onSubmit} className="space-y-4">
+      {error && <p className="text-sm text-destructive">{error}</p>}
       {mode === "register" && (
         <div className="grid gap-2">
           <Label htmlFor="name">Name</Label>
