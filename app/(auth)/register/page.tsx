@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { AuthForm } from "@/components/auth/AuthForm";
+import { AuthForm } from "@/components/auth/LoginForm";
 
 export default function RegisterPage() {
   return (

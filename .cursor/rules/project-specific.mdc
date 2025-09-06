@@ -1,0 +1,29 @@
+---
+description:
+globs:
+alwaysApply: true
+---
+# Project Specific Rules for Polling App
+
+## Rule 1: Next.js App Router Structure
+- **Description**: All new pages, layouts, and API routes must adhere to the Next.js App Router structure.
+  - Pages and layouts for user-facing routes should be placed under `/app/(group)/route/page.tsx` or `/app/(group)/route/layout.tsx`.
+  - API routes (Server Actions or Route Handlers) for general purposes should be in `/app/api/`.
+  - Specific feature-related pages (e.g., polls) should reside in their dedicated groups, like `/app/(polls)/polls/[id]/page.tsx`.
+- **Reasoning**: Ensures consistency with Next.js conventions and proper routing.
+
+## Rule 2: Server Components for Data Fetching, Client Components for Interactivity
+- **Description**: Data fetching should primarily occur in Server Components. Client Components should be used only when explicit interactivity (e.g., `useState`, `useEffect`, event listeners) is required. Always add `"use client";` at the top of Client Components.
+- **Reasoning**: Optimizes performance by reducing client-side JavaScript and leveraging Next.js's server-first approach.
+
+## Rule 3: Supabase for All Data and Authentication
+- **Description**: All database interactions (CRUD operations for polls, options, votes) and user authentication (login, register, session management) must be handled exclusively through the Supabase client (`lib/supabaseClient.ts`). Do not use custom API route handlers for authentication when Supabase provides the functionality.
+- **Reasoning**: Maintains a single source of truth for backend services and leverages Supabase's integrated security features.
+
+## Rule 4: Forms with shadcn/ui and Server Actions
+- **Description**: For all form submissions, use `shadcn/ui` components for the UI elements. Data mutations (e.g., creating polls, submitting votes) must be handled by Next.js Server Actions, not client-side `fetch` calls to separate API routes.
+- **Reasoning**: Simplifies data submission, reduces client-side JavaScript, and aligns with Next.js best practices for form handling.
+
+## Rule 5: Environment Variables for Secrets
+- **Description**: Supabase URLs, keys, and any other sensitive information must be loaded from environment variables (e.g., `.env.local`) using `process.env.NEXT_PUBLIC_VAR_NAME` for public keys and `process.env.VAR_NAME` for server-side secrets. Never hardcode these values directly in the code.
+- **Reasoning**: Enhances security and allows for easy configuration across different deployment environments.

@@ -1,7 +1,7 @@
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 
-#use python to create a simple rest api that has two endpoints, one to get a list of items and one to create a new item.
+#luse python to create a simple rest api that has two endpoints, one to get a list of items and one to create a new item.
 
 app = Flask(__name__)
 CORS(app)
